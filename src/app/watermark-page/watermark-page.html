@@ -1,0 +1,18 @@
+<div class="camera-wrapper">
+  <button (click)="fileInput.click()" class="btn-primary">
+    📷 Tomar Foto
+  </button>
+  
+  <input 
+    #fileInput 
+    type="file" 
+    accept="image/*" 
+    capture="environment" 
+    (change)="onFileSelected($event)" 
+    style="display: none;" 
+  />
+
+  @if (imageUrl()) {
+    <img [src]="imageUrl()" class="preview" style="width: 60%;" />
+  }
+</div>
